@@ -11,7 +11,7 @@ export const projects: Project[] = [
     featured: true,
     summary:
       "Virtuell studio i three.js där sex AI-agenter (Research, Script, Video, Quality Control, CEO och Publisher) samarbetar för att producera faceless YouTube-serier för barn och vuxna. Natalie granskar och godkänner varje avsnitt som CEO.",
-    tech: ["TypeScript", "three.js", "Vite", "Node.js", "Server-Sent Events", "Claude API (Anthropic)", "AI-agenter", "Multi-agent-system", "LLM-orkestrering", "3D"],
+    tech: ["TypeScript", "three.js", "Vite", "Node.js", "Server-Sent Events", "Claude API (Anthropic)", "ElevenLabs (röst-AI)", "Runway (AI-genererad video)", "YouTube Data API", "Railway", "Vercel", "AI-agenter", "Multi-agent-system", "LLM-orkestrering", "3D"],
     highlights: [
       "Multi-agent-flöde: Research → Script → Video → Quality Control → CEO → Publisher, med återkoppling från QC och CEO tillbaka till Script",
       "Agenterna visas som figurer i en 3D-värld i three.js som går mellan stationer, pratar och lämnar över jobb",
@@ -19,8 +19,11 @@ export const projects: Project[] = [
       "Claude API skriver research (med valfri webbsökning), manus och faktagranskning",
       "Human-in-the-loop: CEO-vy där Natalie förhandsgranskar, läser QC-rapporten och godkänner eller begär ändringar",
       "Inbyggda YouTube-regler: barnvideor märks Made for Kids, AI-innehåll märks som syntetiskt, uppladdning alltid privat, QC stoppar varumärken och olämpliga ord",
+      "Jarvis: en AI-assistent i världen (Live-läge med åtkomstkod) som hämtar kanalens statistik från YouTube, räknar ut en uppskattad intäkt, sammanfattar med Claude och läser upp sammanfattningen med ElevenLabs röst-AI",
+      "Backend driftsatt på Railway; frontend på Vercel",
+      "Nytt team under utveckling: Commercial Content Creator, med egen CEO och Social Media Publisher",
       "Mock- och demoläge: den publika Vercel-länken kör hela flödet i webbläsaren med simulerad data, så inga API-nycklar exponeras och ingen kan förbruka krediter",
-      "Planerat (fas 2): röst med ElevenLabs, klipp från Pexels, rendering med FFmpeg och uppladdning via YouTube Data API",
+      "Planerat (fas 2) för videoflödet: röst per scen med ElevenLabs, klipp från Pexels, rendering med FFmpeg och uppladdning via YouTube Data API",
     ],
     liveUrl: "https://ai-world-eight-swart.vercel.app",
     story: {},
@@ -41,6 +44,41 @@ export const projects: Project[] = [
       "Kostnadsskydd i flera lager: rate limiting per IP och inbjudan, dygns- och månadsbudget i tokens (Upstash Redis)",
       "Säkerhetsheaders (CSP m.m.), validering med Zod, ingen indexering i sökmotorer",
       "Deployad på Vercel och kopplad till portfolion på Netlify via proxy (ns-dev.tech/aiassistant)",
+    ],
+    story: {},
+  },
+
+  {
+    name: "ATSReader",
+    owner: "ns-develops",
+    category: "frontend-web",
+    featured: true,
+    summary:
+      "CVBuilder ATS: en ATS-scanner som körs helt i webbläsaren. Matchar ett CV mot en jobbannons, eller ger en allmän CV-poäng, och visar vilka kompetenser som finns och saknas.",
+    tech: ["TypeScript", "React", "Vite", "pdf.js", "mammoth (Word)", "Textanalys"],
+    highlights: [
+      "Läser CV i PDF (pdf.js), Word (.docx via mammoth) och text, helt i webbläsaren: CV:t laddas aldrig upp någonstans (integritet)",
+      "Läge 1, matchning mot annons (0–100): hårda kompetenser (krav väger 1,5×, meriterande 0,6×), jobbtitel, upprepade nyckelord och personliga egenskaper; delar som saknas i annonsen räknas bort och resten viktas om",
+      "Läge 2, allmän CV-poäng: nio kontroller (kontaktuppgifter, rubriker, längd, mätbara resultat, starka verb, datum, kompetenser m.m.)",
+      "Egen kompetenslista med synonymer, textnormalisering, ordmatchning och stoppord",
+      "Planerat: AI-förbättringsförslag via Claude API, Arbetsförmedlingens JobTech-taxonomi och hämtning av annonser från Platsbanken",
+    ],
+    story: {},
+  },
+  {
+    name: "Hotel-system",
+    owner: "ns-develops",
+    category: "fullstack-web",
+    featured: true,
+    summary:
+      "Hotel Aurora: ett hotelladministrationssystem för rum, gäster, bokningar samt in- och utcheckning, med dashboard. Kopplar till Natalies 17 år i hotellbranschen.",
+    tech: ["C#", ".NET", "ASP.NET Core MVC", "Entity Framework Core", "SQLite", "Razor", "CSS", "JavaScript"],
+    highlights: [
+      "MVC-arkitektur med controllers för dashboard, rum, gäster och bokningar; EF Core med DbContext och seed-data",
+      "Dashboard: lediga rum, aktiva bokningar, dagens in- och utcheckningar och totala intäkter",
+      "Affärsregler: skydd mot dubbelbokning vid överlappande datum, automatiskt totalpris (nätter × pris per natt), rum under underhåll kan inte bokas",
+      "Statusflöde: incheckning sätter rummet som Upptaget, utcheckning som Städning; bara bokningar med status Bokad kan avbokas eller checkas in",
+      "Rum och gäster med bokningar kan inte raderas, så att historiken bevaras",
     ],
     story: {},
   },
@@ -180,7 +218,7 @@ export const projects: Project[] = [
     category: "fullstack-web",
     featured: true,
     summary:
-      "Modernt bokningssystem för frisörer och barberare där kunder kan välja tjänst, datum och tid.",
+      "Modernt fullstack-bokningssystem där kunder kan välja tjänst, datum och tid och boka tider.",
     tech: ["JavaScript", "Node.js", "Express", "REST API"],
     story: {},
   },
@@ -196,7 +234,7 @@ export const projects: Project[] = [
     story: {},
   },
   {
-    name: "Maintenance-app",
+    name: "ProjectManagment-app",
     owner: "ns-develops",
     category: "fullstack-web",
     summary: "App för att rapportera, hantera och följa upp underhållsärenden.",
