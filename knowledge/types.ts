@@ -9,8 +9,6 @@ export interface Project {
   /** Visas först och lyfts fram av assistenten */
   featured?: boolean;
   summary: string;
-  /** Natalies egen presentation, med hennes egna ord */
-  about?: string;
   tech: string[];
   /** Fakta som är bekräftade från repot (README, kod, taggar) */
   highlights?: string[];
@@ -32,6 +30,8 @@ export interface Profile {
   title: string;
   location: string;
   summary: string;
+  /** Natalies egen presentation, med hennes egna ord */
+  about?: string;
   background: string[];
   education: string[];
   skills: Record<string, string[]>;
